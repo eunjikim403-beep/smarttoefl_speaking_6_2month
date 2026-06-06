@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>10월 프로그램 스피킹</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">동성로YBM 스마트토플 김은지</div>
+      <div class="title" aria-hidden="true"></div>
+      <div class="top-actions">
+        <button class="top-button" id="topMenu" type="button">Menu</button>
+        <button class="top-button" id="topPrev" type="button">Back</button>
+        <button class="top-button" id="topNext" type="button">Next</button>
+        <div class="status" id="status">Ready</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="prompt-panel">
+        <div class="meta">
+          <span id="sectionLabel">Ready</span>
+          <span id="setLabel">Start</span>
+        </div>
+        <h1 id="promptTitle">Smart TOEFL Speaking</h1>
+        <div class="prompt-text" id="promptText"></div>
+      </section>
+
+      <section class="work-panel">
+        <div class="meta">
+          <span id="modeLabel">Speaking Practice</span>
+          <span id="progress">Before start</span>
+        </div>
+
+        <div class="card">
+          <div class="screen show" id="startScreen">
+            <h2>Smart TOEFL Speaking</h2>
+            <p>Select a practice set to begin.</p>
+            <div class="practice-menu">
+              <div class="menu-title">Choose a practice set</div>
+              <div class="menu-grid" id="practiceMenu"></div>
+            </div>
+          </div>
+
+          <div class="quiz hide" id="practiceScreen">
+            <div class="qno" id="questionNo">Question</div>
+            <h2 id="instruction">Listen and speak.</h2>
+            <p class="audio-note" id="audioNote">Listen to the prompt, then record your answer.</p>
+            <audio id="audioPlayer" controls></audio>
+
+            <div class="timer-card">
+              <span id="phaseLabel">Ready</span>
+              <strong id="largeTimer">--:--</strong>
+              <div class="bar"><div id="barFill"></div></div>
+            </div>
+
+            <div class="controls">
+              <button class="action secondary" id="directionBtn" type="button">Directions</button>
+              <button class="action secondary" id="listenBtn" type="button">Listen 1</button>
+              <button class="action" id="recordBtn" type="button">Start Recording</button>
+              <button class="action secondary" id="questionBtn" type="button">Questions</button>
+            </div>
+
+            <div class="item-list" id="itemList"></div>
+            <div class="recording-box hidden" id="recordingBox">
+              <strong>Saved recordings</strong>
+              <div id="recordingList"></div>
+            </div>
+          </div>
+
+          <div class="screen" id="questionScreen">
+            <h2 id="questionTitle">Questions</h2>
+            <ol class="question-list" id="questionList"></ol>
+            <div class="controls">
+              <button class="action secondary" id="backToPractice" type="button">Back</button>
+            </div>
+          </div>
+
+          <div class="screen" id="finishScreen">
+            <h2>Finished</h2>
+            <div id="finishList" class="finish-list"></div>
+            <button class="action" id="restartBtn" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
